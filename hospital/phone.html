@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<meta name="theme-color" content="#17a8c8">
+	<meta name="format-detection" content="telephone=no">
+	<link rel="icon" type="image/png" href="./logo.png">
+	<title>报告查询 · 耒明县人民医院</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--cyan: #16b4cf;
+			--green: #63d64b;
+			--ink: #31454b;
+			--muted: #8b9aa0;
+			--line: #e7eef0;
+			--page: #f5f9fa;
+		}
+
+		* { box-sizing: border-box; }
+
+		html, body {
+			min-height: 100%;
+			margin: 0;
+		}
+
+		body {
+			color: var(--ink);
+			background: var(--page);
+			font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+		}
+
+		button, input { font: inherit; }
+		button, a { -webkit-tap-highlight-color: transparent; }
+		button:focus-visible, input:focus-visible {
+			outline: 2px solid var(--cyan);
+			outline-offset: 2px;
+		}
+
+		.app {
+			width: min(100%, 520px);
+			min-height: 100vh;
+			margin: 0 auto;
+			background: var(--page);
+		}
+
+		.app-header {
+			position: relative;
+			overflow: hidden;
+			padding: 30px 22px 28px;
+			color: #fff;
+			background: linear-gradient(135deg, #0aa8cf, #27c6bd 58%, #73dc43);
+		}
+
+		.app-header::after {
+			position: absolute;
+			right: -38px;
+			bottom: -58px;
+			width: 190px;
+			height: 130px;
+			border: 25px solid rgba(255,255,255,.16);
+			border-radius: 50%;
+			content: "";
+		}
+
+		.brand {
+			position: relative;
+			z-index: 1;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.brand img {
+			width: 62px;
+			height: 62px;
+			object-fit: contain;
+		}
+
+		.brand strong {
+			display: block;
+			font-size: 18px;
+			letter-spacing: 1px;
+		}
+
+		.brand span {
+			display: block;
+			margin-top: 2px;
+			opacity: .82;
+			font-size: 12px;
+		}
+
+		.header-title {
+			position: relative;
+			z-index: 1;
+			margin: 26px 0 0;
+			font-size: 25px;
+			font-weight: 700;
+		}
+
+		.header-subtitle {
+			position: relative;
+			z-index: 1;
+			margin: 3px 0 0;
+			opacity: .88;
+		}
+
+		.content {
+			padding: 16px;
+		}
+
+		.service-card {
+			padding: 20px 16px 18px;
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			background: #fff;
+			box-shadow: 0 5px 18px rgba(31, 91, 103, .08);
+		}
+
+		.card-title {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			margin: 0 0 17px;
+			font-size: 18px;
+		}
+
+		.card-title::before {
+			width: 4px;
+			height: 20px;
+			border-radius: 2px;
+			background: var(--cyan);
+			content: "";
+		}
+
+		.query-form {
+			display: grid;
+			gap: 13px;
+		}
+
+		.field label {
+			display: block;
+			margin-bottom: 5px;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		.field input {
+			width: 100%;
+			min-height: 44px;
+			padding: 10px 12px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			color: var(--ink);
+			background: #fbfdfd;
+		}
+
+		.field input::placeholder { color: #b6c0c4; }
+
+		.submit-button {
+			min-height: 46px;
+			margin-top: 4px;
+			border: 0;
+			border-radius: 23px;
+			color: #fff;
+			background: linear-gradient(100deg, var(--cyan), #42cda5);
+			font-weight: 700;
+			cursor: pointer;
+			box-shadow: 0 5px 12px rgba(22, 180, 207, .2);
+		}
+
+		.submit-button:active { transform: translateY(1px); }
+
+		.health-card-button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			min-height: 44px;
+			margin-top: 10px;
+			border: 0;
+			border-radius: 12px;
+			color: #087be5;
+			background: #e8f5ff;
+			font-size: 18px;
+			font-weight: 600;
+			letter-spacing: 2px;
+			cursor: pointer;
+			text-decoration: none;
+		}
+
+		.health-card-icon {
+			display: block;
+			width: 28px;
+			height: 28px;
+			object-fit: contain;
+		}
+
+		.health-card-button:active { background: #d8edff; }
+
+		.result-message {
+			display: none;
+			margin: 14px 0 0;
+			padding: 11px 12px;
+			border-radius: 8px;
+			color: #7b6a35;
+			background: #fff8df;
+		}
+
+		.result-message.is-visible { display: block; }
+
+		.tips {
+			margin-top: 14px;
+			padding: 16px;
+			border-radius: 12px;
+			color: #6e7f84;
+			background: #eaf8f5;
+		}
+
+		.tips h2 {
+			margin: 0 0 6px;
+			color: #328f83;
+			font-size: 15px;
+		}
+
+		.tips p { margin: 4px 0; }
+
+		.app-footer {
+			padding: 20px 16px 28px;
+			color: #a1adb1;
+			font-size: 12px;
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	<div class="app">
+		<header class="app-header">
+			<div class="brand">
+				<img src="./logo.png" alt="">
+				<div>
+					<strong>耒明县人民医院</strong>
+					<span>便民服务 · 移动端</span>
+				</div>
+			</div>
+			<h1 class="header-title">报告查询</h1>
+			<p class="header-subtitle">随时随地查询您的检验检查报告</p>
+		</header>
+
+		<main class="content">
+			<section class="service-card" aria-labelledby="query-title">
+				<h2 class="card-title" id="query-title">填写查询信息</h2>
+				<form class="query-form" id="queryForm">
+					<div class="field">
+						<label for="patientName">患者姓名</label>
+						<input id="patientName" name="patientName" type="text" autocomplete="name" placeholder="请输入患者姓名" required>
+					</div>
+					<div class="field">
+						<label for="patientId">就诊卡号</label>
+						<input id="patientId" name="patientId" type="text" inputmode="numeric" placeholder="请输入就诊卡号" required>
+					</div>
+					<div class="field">
+						<label for="reportCode">报告查询码</label>
+						<input id="reportCode" name="reportCode" type="text" placeholder="请输入报告查询码" required>
+					</div>
+					<div class="field">
+						<label for="phone">预留手机号</label>
+						<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="请输入预留手机号" required>
+					</div>
+					<button class="submit-button" type="submit">查询报告</button>
+					<a class="health-card-button" href="./health.html"><img class="health-card-icon" src="./plus.png" alt="">添加健康卡</a>
+				</form>
+				<p class="result-message" id="resultMessage" role="status"></p>
+			</section>
+
+			<section class="tips" aria-labelledby="tips-title">
+				<h2 id="tips-title">温馨提示</h2>
+				<p>请填写就诊时登记的信息进行查询。</p>
+				<p>如暂未查询到结果，请稍后再试或联系医院服务台。</p>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		const queryForm = document.getElementById("queryForm");
+		const resultMessage = document.getElementById("resultMessage");
+
+		queryForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+			resultMessage.textContent = "暂未查询到报告，请确认填写信息后重试。";
+			resultMessage.classList.add("is-visible");
+		});
+	</script>
+</body>
+</html>

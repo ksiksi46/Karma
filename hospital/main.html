@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#176f69">
+	<title>海岚市人民医院 · 服务门户</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--green: #247d70;
+			--green-dark: #145d56;
+			--green-deep: #174944;
+			--green-pale: #eaf4f1;
+			--line: #d4e3dd;
+			--ink: #30423e;
+			--muted: #74847e;
+			--gold: #e7b951;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+
+		body {
+			margin: 0;
+			background: #fff;
+			color: var(--ink);
+			font: 13px/1.6 Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+		}
+
+		.watermark {
+			position: fixed;
+			z-index: 0;
+			inset: 0;
+			overflow: hidden;
+			pointer-events: none;
+		}
+
+		.watermark-item {
+			position: absolute;
+			display: block;
+			object-fit: contain;
+			opacity: .055;
+			transform: rotate(-22deg);
+		}
+
+		.watermark-logo-one {
+			top: 22%;
+			left: 4%;
+			width: 190px;
+			height: 190px;
+		}
+
+		.watermark-logo-two {
+			top: 70%;
+			right: 5%;
+			width: 180px;
+			height: 180px;
+		}
+
+		.watermark-name-one {
+			top: 37%;
+			right: 5%;
+			width: 450px;
+			height: 135px;
+		}
+
+		.watermark-name-two {
+			top: 78%;
+			left: 8%;
+			width: 430px;
+			height: 130px;
+		}
+
+		a { color: var(--green-dark); text-decoration: none; }
+		a:hover { color: #a35f38; text-decoration: underline; }
+		button, a { -webkit-tap-highlight-color: transparent; }
+		a:focus-visible, button:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 2px;
+		}
+
+		.page-shell {
+			position: relative;
+			z-index: 1;
+			width: min(100%, 1100px);
+			min-height: 100vh;
+			margin: 0 auto;
+			background: #fff;
+			box-shadow: none;
+		}
+
+		.utility-bar {
+			display: none;
+			min-height: 25px;
+			align-items: center;
+			justify-content: flex-end;
+			gap: 14px;
+			padding: 3px 24px;
+			background: #f5f8f6;
+			border-bottom: 1px solid #e4ece8;
+			color: #6d7f78;
+			font-size: 11px;
+		}
+
+		.utility-bar a { color: #6d7f78; }
+
+		.masthead {
+			display: flex;
+			height: 140px;
+			min-height: 140px;
+			align-items: center;
+			justify-content: center;
+			padding: 0;
+			background: #fff;
+		}
+
+		.title-image {
+			display: block;
+			width: 100%;
+			height: 140px;
+			object-fit: cover;
+			object-position: center;
+		}
+
+		.primary-nav {
+			display: flex;
+			min-height: 46px;
+			align-items: stretch;
+			overflow: hidden;
+			padding: 0 12px;
+			background: linear-gradient(90deg, #258a76, #609c58);
+			scrollbar-width: thin;
+		}
+
+		.primary-nav a {
+			display: flex;
+			min-width: max-content;
+			align-items: center;
+			justify-content: center;
+			padding: 0 22px;
+			border-right: 1px solid rgba(255,255,255,.25);
+			color: #fff;
+			font-size: 14px;
+			font-weight: 700;
+		}
+
+		.primary-nav a:hover, .primary-nav a[aria-current="page"] {
+			background: rgba(255,255,255,.16);
+			color: #fff;
+			text-decoration: none;
+		}
+
+		.hero-banner {
+			position: relative;
+			width: 100%;
+			max-width: none;
+			aspect-ratio: 21 / 9;
+			height: auto;
+			margin: 0 auto;
+			overflow: hidden;
+			background: #e8efed;
+		}
+
+		.hero-slide {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+			object-position: center;
+			opacity: 0;
+			transition: opacity .6s ease;
+		}
+
+		.hero-slide.is-active { opacity: 1; }
+
+		.carousel-dots {
+			position: absolute;
+			z-index: 1;
+			right: 18px;
+			bottom: 12px;
+			display: flex;
+			gap: 7px;
+		}
+
+		.carousel-dot {
+			width: 9px;
+			height: 9px;
+			padding: 0;
+			border: 1px solid rgba(255,255,255,.9);
+			border-radius: 50%;
+			background: rgba(0,0,0,.25);
+			cursor: pointer;
+		}
+
+		.carousel-dot.is-active { background: #fff; }
+
+		.portal-grid {
+			display: grid;
+			grid-template-columns: 250px minmax(0, 1fr) 250px;
+			align-items: stretch;
+			gap: 16px;
+			padding: 0 18px 13px;
+		}
+
+		.quick-panel, .announcement-panel {
+			min-width: 0;
+			border: 1px solid var(--line);
+			border-radius: 5px;
+			background: #fff;
+		}
+
+		.quick-panel {
+			display: flex;
+			flex-direction: column;
+			padding: 8px 12px;
+		}
+
+		.quick-link {
+			display: grid;
+			min-height: 82px;
+			grid-template-columns: 48px minmax(0, 1fr);
+			align-items: center;
+			gap: 12px;
+			border-bottom: 1px solid #e6eeea;
+		}
+
+		.quick-link:last-child { border-bottom: 0; }
+		.quick-link:hover { text-decoration: none; }
+
+		.quick-icon {
+			display: grid;
+			width: 46px;
+			height: 46px;
+			place-items: center;
+			border: 1px solid #d5e5de;
+			border-radius: 4px;
+			background: linear-gradient(#fff, #eff7f3);
+			color: var(--green);
+			font-size: 20px;
+			font-weight: 700;
+		}
+
+		.quick-link strong { display: block; color: #367b6d; font-size: 16px; }
+		.quick-link small { display: block; margin-top: 3px; color: #8a9791; font-size: 12px; }
+
+		.announcement-panel {
+			padding: 10px 13px;
+			background: #fbfdfc;
+		}
+
+		.section-heading {
+			display: flex;
+			min-height: 28px;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 6px;
+			border-bottom: 1px solid #78b39d;
+		}
+
+		.section-heading h2 {
+			margin: 0;
+			color: #37836f;
+			font-size: 18px;
+			font-weight: 700;
+		}
+
+		.section-heading small { color: #8a9992; font-size: 13px; }
+
+		.announcement-list {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.announcement-list li {
+			display: flex;
+			min-width: 0;
+			align-items: baseline;
+			gap: 7px;
+			padding: 8px 0;
+			border-bottom: 1px dotted #d5e2dc;
+		}
+
+		.announcement-list li:last-child { border-bottom: 0; }
+		.announcement-list li::before { flex: 0 0 auto; color: #58a185; content: "▪"; font-size: 10px; }
+		.announcement-list a { min-width: 0; flex: 1; overflow: hidden; color: #566b62; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+		.announcement-list time { flex: 0 0 auto; color: #8d9a94; font-size: 13px; }
+
+		.promo-list {
+			display: grid;
+			grid-template-rows: repeat(7, minmax(29px, 1fr));
+			gap: 5px;
+		}
+
+		.side-image {
+			display: block;
+			width: 100%;
+			height: auto;
+			align-self: start;
+			border: 1px solid var(--line);
+			border-radius: 5px;
+		}
+
+		.quick-services-image {
+			position: relative;
+			align-self: start;
+			width: 100%;
+		}
+
+		.quick-services-image .side-image { width: 100%; }
+
+		.quick-service-link {
+			position: absolute;
+			left: 0;
+			width: 100%;
+			height: 25%;
+			border-radius: 5px;
+		}
+
+		.quick-service-link:nth-of-type(1) { top: 0; }
+		.quick-service-link:nth-of-type(2) { top: 25%; }
+		.quick-service-link:nth-of-type(3) { top: 50%; }
+		.quick-service-link:nth-of-type(4) { top: 75%; }
+
+		.promo-link {
+			position: relative;
+			display: flex;
+			min-height: 29px;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			border: 1px solid rgba(21,81,72,.14);
+			border-radius: 3px;
+			color: #fff;
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: 1px;
+			text-shadow: 0 1px 2px rgba(0,0,0,.3);
+		}
+
+		.promo-link::after {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.2), transparent 70%);
+			content: "";
+			pointer-events: none;
+		}
+
+		.promo-link:hover { color: #fff; filter: brightness(1.07); text-decoration: none; }
+		.promo-link:nth-child(1) { background: linear-gradient(100deg, #398f75, #73aa61); }
+		.promo-link:nth-child(2) { background: linear-gradient(100deg, #297d9a, #58a5b4); }
+		.promo-link:nth-child(3) { background: linear-gradient(100deg, #647f91, #859eaa); }
+		.promo-link:nth-child(4) { background: linear-gradient(100deg, #657d80, #91a39b); }
+		.promo-link:nth-child(5) { background: linear-gradient(100deg, #4a9a83, #89b95f); }
+		.promo-link:nth-child(6) { background: linear-gradient(100deg, #4f8a6a, #80a95e); }
+		.promo-link:nth-child(7) { background: linear-gradient(100deg, #348c82, #6aafa0); }
+
+		.expert-section {
+			padding: 0 5px 18px;
+		}
+
+		.expert-tabs {
+			display: flex;
+			min-height: 48px;
+			align-items: stretch;
+			gap: 12px;
+			overflow-x: auto;
+			padding: 0 14px;
+			border-bottom: 1px solid #76b197;
+			scrollbar-width: thin;
+		}
+
+		.expert-tab {
+			position: relative;
+			display: flex;
+			flex: 0 0 auto;
+			align-items: center;
+			padding: 0 12px;
+			color: #078ac7;
+			font-size: 14px;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+
+		.expert-tab:hover { color: #078ac7; text-decoration: none; }
+
+		.expert-tab[aria-current="page"]::after {
+			position: absolute;
+			right: 0;
+			bottom: -1px;
+			left: 0;
+			height: 3px;
+			background: #69b99a;
+			content: "";
+		}
+
+		.expert-carousel {
+			display: grid;
+			grid-template-columns: 32px minmax(0, 1fr) 32px;
+			align-items: center;
+			gap: 23px;
+			padding-top: 18px;
+		}
+
+		.carousel-arrow {
+			display: grid;
+			width: 32px;
+			height: 48px;
+			place-items: center;
+			border: 0;
+			background: transparent;
+			color: #3a9bc1;
+			font-size: 36px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		.expert-list {
+			display: grid;
+			width: 100%;
+			max-width: 1084px;
+			grid-auto-columns: 92px;
+			grid-auto-flow: column;
+			gap: 32px;
+			overflow-x: auto;
+			padding: 2px 0 6px;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+		}
+		.expert-list::-webkit-scrollbar { display: none; }
+
+		.expert-card {
+			min-width: 0;
+			overflow: hidden;
+			text-align: center;
+			scroll-snap-align: start;
+		}
+
+		.doctor-avatar {
+			width: 92px;
+			height: 133px;
+			overflow: hidden;
+			background: linear-gradient(#e9f4f0, #cfe4dc);
+		}
+
+		.doctor-avatar img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center 20%;
+		}
+
+		.expert-card strong {
+			display: block;
+			overflow: hidden;
+			padding: 7px 1px 0;
+			color: #59483f;
+			font-size: 11px;
+			font-weight: 500;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.expert-card strong span { font-weight: 400; }
+
+		.footer {
+			padding: 15px 20px 17px;
+			border-top: 3px solid #86bd61;
+			background: linear-gradient(100deg, #078a9d, #157f72 68%, #63ac56);
+			color: #e7f2ed;
+			text-align: center;
+			font-size: 10px;
+		}
+
+		.footer-nav {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 0;
+			margin-bottom: 6px;
+		}
+
+		.footer-nav a {
+			padding: 0 8px;
+			border-right: 1px solid rgba(255,255,255,.45);
+			color: #fff;
+		}
+
+		.footer-nav a:last-child { border-right: 0; }
+		.footer p { margin: 3px 0; }
+		.footer-note { color: #d4e9dd; }
+
+		@media (max-width: 900px) {
+			.masthead a { width: 100%; }
+			.title-image { object-fit: contain; }
+			.primary-nav { flex-wrap: wrap; padding: 0; }
+			.primary-nav a { flex: 1 1 auto; min-height: 46px; padding: 0 12px; }
+			.portal-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+		}
+
+		@media (max-width: 620px) {
+			.portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			.announcement-panel { grid-column: 1 / -1; grid-row: 1; }
+			.expert-carousel { gap: 8px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+		}
+	</style>
+</head>
+<body>
+	<div class="watermark" aria-hidden="true">
+		<img class="watermark-item watermark-logo-one" src="logo.png" alt="">
+		<img class="watermark-item watermark-logo-two" src="logo.png" alt="">
+		<img class="watermark-item watermark-name-one" src="name.png" alt="">
+		<img class="watermark-item watermark-name-two" src="name.png" alt="">
+	</div>
+	<div class="page-shell" id="home">
+		<div class="utility-bar">
+			<span>欢迎访问海岚市人民医院服务门户</span>
+			<a href="#footer">联系我们</a>
+		</div>
+
+		<header>
+			<div class="masthead">
+				<a href="#home" aria-label="末明县人民医院首页">
+					<img class="title-image" src="title.png" alt="末明县人民医院 值班服务热线">
+				</a>
+			</div>
+			<nav class="primary-nav" aria-label="主导航">
+				<a href="#home" aria-current="page">网站首页</a>
+				<a href="#home">医院概况</a>
+				<a href="#announcement">公告栏</a>
+				<a href="#experts">专家介绍</a>
+				<a href="#announcement">就医指南</a>
+				<a href="#quick-services">便民服务</a>
+				<a href="#footer">联系我们</a>
+			</nav>
+		</header>
+
+		<main id="portal">
+			<section class="hero-banner" aria-label="医院宣传图片轮播">
+				<img class="hero-slide is-active" src="1.png" alt="仁心仁术，守护生命">
+				<img class="hero-slide" src="2.png" alt="健康未来，守护人民健康">
+				<img class="hero-slide" src="3.png" alt="让就诊更清晰，让关怀更贴近">
+				<div class="carousel-dots" role="tablist" aria-label="轮播图切换">
+					<button class="carousel-dot is-active" type="button" role="tab" aria-selected="true" aria-label="查看第1张图片"></button>
+					<button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-label="查看第2张图片"></button>
+					<button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-label="查看第3张图片"></button>
+				</div>
+			</section>
+
+			<section class="portal-grid" aria-label="医院服务与公告">
+				<div class="quick-services-image" id="quick-services">
+					<img class="side-image" src="right.png" alt="名医风采、预约挂号、报告查询和意见反馈">
+					<a class="quick-service-link" href="wrong.html" aria-label="名医风采"></a>
+					<a class="quick-service-link" href="wrong.html" aria-label="预约挂号"></a>
+					<a class="quick-service-link" href="report.html" aria-label="报告查询"></a>
+					<a class="quick-service-link" href="wrong.html" aria-label="意见反馈"></a>
+				</div>
+
+				<section class="announcement-panel" id="announcement" aria-labelledby="announcement-title">
+					<div class="section-heading">
+						<h2 id="announcement-title">公告栏</h2>
+						<small>就医服务信息</small>
+					</div>
+					<ul class="announcement-list">
+						<li><a href="#announcement">门诊服务时间及就诊安排说明</a><time datetime="2026-10-11">10-11</time></li>
+						<li><a href="#announcement">预约挂号服务使用指引</a><time datetime="2026-10-09">10-09</time></li>
+						<li><a href="#announcement">门诊检查报告领取须知</a><time datetime="2026-10-07">10-07</time></li>
+						<li><a href="#announcement">门诊就诊流程与分诊提示</a><time datetime="2026-10-05">10-05</time></li>
+						<li><a href="#announcement">医保结算服务办理提示</a><time datetime="2026-09-28">09-28</time></li>
+						<li><a href="#announcement">健康咨询服务方式说明</a><time datetime="2026-09-24">09-24</time></li>
+					</ul>
+				</section>
+
+				<img class="side-image" id="equipment" src="left.png" alt="医院简介、科室设置、孕产服务、门诊排班、育儿知识、医保报销和专家推荐">
+			</section>
+
+			<section class="expert-section" id="experts" aria-labelledby="experts-title">
+				<nav class="expert-tabs" aria-label="医院内容导航">
+					<a class="expert-tab" href="#experts" id="experts-title" aria-current="page">专家推荐</a>
+					<a class="expert-tab" href="#equipment">医疗设备</a>
+					<a class="expert-tab" href="#announcement">医院活动</a>
+				</nav>
+				<div class="expert-carousel" aria-label="专家推荐">
+					<button class="carousel-arrow" type="button" data-scroll-experts="-1" aria-label="向左浏览专家">‹</button>
+					<div class="expert-list" aria-label="专家列表">
+						<article class="expert-card"><div class="doctor-avatar"><img src="虞见川.png" alt="虞见川医生"></div><strong>虞见川 <span>— 内科</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="沈知遥.jpg" alt="沈知遥医生"></div><strong>沈知遥 <span>— 外科</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="顾砚舟.jpg" alt="顾砚舟医生"></div><strong>顾砚舟 <span>— 儿科</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="陆闻衡.jpg" alt="陆闻衡医生"></div><strong>陆闻衡 <span>— 妇产</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="温叙言.png" alt="温叙言医生"></div><strong>温叙言 <span>— 眼科</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="程砚秋.png" alt="程砚秋医生"></div><strong>程砚秋 <span>— 口腔</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="裴清和.png" alt="裴清和医生"></div><strong>裴清和 <span>— 康复</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="江予棠.jpg" alt="江予棠医生"></div><strong>江予棠 <span>— 中医</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="谢临川.png" alt="谢临川医生"></div><strong>谢临川 <span>— 急诊</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="叶知衡.png" alt="叶知衡医生"></div><strong>叶知衡 <span>— 专科</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="林照野.jpg" alt="林照野医生"></div><strong>林照野 <span>— 专科</span></strong></article>
+						<article class="expert-card"><div class="doctor-avatar"><img src="苏晚棠.jpg" alt="苏晚棠医生"></div><strong>苏晚棠 <span>— 专科</span></strong></article>
+					</div>
+					<button class="carousel-arrow" type="button" data-scroll-experts="1" aria-label="向右浏览专家">›</button>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer" id="footer">
+			<nav class="footer-nav" aria-label="页脚导航">
+				<a href="#home">返回首页</a>
+				<a href="#announcement">公告栏</a>
+				<a href="#experts">专家介绍</a>
+				<a href="#quick-services">便民服务</a>
+				<a href="#portal">网站导航</a>
+			</nav>
+			<p>门诊服务时间：08:00—17:00　服务信息以实际公示为准</p>
+			<p class="footer-note">页面为布局原型，医院名称及公告内容均为演示信息。</p>
+		</footer>
+	</div>
+
+	<script>
+		const expertList = document.querySelector(".expert-list");
+		const heroSlides = [...document.querySelectorAll(".hero-slide")];
+		const carouselDots = [...document.querySelectorAll(".carousel-dot")];
+		let activeSlide = 0;
+		let carouselTimer;
+
+		document.querySelectorAll("[data-scroll-experts]").forEach((button) => {
+			button.addEventListener("click", () => {
+				expertList.scrollBy({
+					left: Number(button.dataset.scrollExperts) * expertList.clientWidth * 0.8,
+					behavior: "smooth"
+				});
+			});
+		});
+
+		const showSlide = (index) => {
+			activeSlide = (index + heroSlides.length) % heroSlides.length;
+			heroSlides.forEach((slide, slideIndex) => {
+				slide.classList.toggle("is-active", slideIndex === activeSlide);
+			});
+			carouselDots.forEach((dot, dotIndex) => {
+				const isActive = dotIndex === activeSlide;
+				dot.classList.toggle("is-active", isActive);
+				dot.setAttribute("aria-selected", String(isActive));
+			});
+		};
+
+		const startCarousel = () => {
+			window.clearInterval(carouselTimer);
+			carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 4500);
+		};
+
+		carouselDots.forEach((dot, dotIndex) => {
+			dot.addEventListener("click", () => {
+				showSlide(dotIndex);
+				startCarousel();
+			});
+		});
+
+		startCarousel();
+	</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#176f69">
+	<link rel="icon" type="image/png" href="./logo.png">
+	<title>报告查询 · 耒明县人民医院</title>
+	<style>
+		:root{--green:#247d70;--dark:#145d56;--line:#d4e3dd;--ink:#30423e;--muted:#74847e;--gold:#e7b951}
+		*{box-sizing:border-box}html{scroll-behavior:smooth}
+		body{margin:0;background:#fff;color:var(--ink);font:13px/1.6 Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+		a{color:var(--dark);text-decoration:none}a:hover{color:#a35f38;text-decoration:underline}
+		a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+		.watermark{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+		.watermark-item{position:absolute;display:block;object-fit:contain;opacity:.055;transform:rotate(-22deg)}
+		.watermark-logo-one{top:22%;left:4%;width:190px;height:190px}
+		.watermark-logo-two{top:70%;right:5%;width:180px;height:180px}
+		.watermark-name-one{top:37%;right:5%;width:450px;height:135px}
+		.watermark-name-two{top:78%;left:8%;width:430px;height:130px}
+		.page-shell{position:relative;z-index:1;width:min(100%,1100px);min-height:100vh;margin:0 auto;background:#fff;box-shadow:none}
+		.utility-bar{display:none;min-height:25px;align-items:center;justify-content:flex-end;gap:14px;padding:3px 24px;background:#f5f8f6;border-bottom:1px solid #e4ece8;color:#6d7f78;font-size:11px}
+		.utility-bar a{color:#6d7f78}
+		.masthead{display:flex;height:140px;min-height:140px;align-items:center;justify-content:center;padding:0;background:#fff}
+		.title-image{display:block;width:100%;height:140px;object-fit:cover;object-position:center}
+		.primary-nav{position:relative;z-index:2;display:flex;min-height:46px;align-items:stretch;overflow:hidden;padding:0;background-color:#20c6d2;background-image:url("./back.png");background-position:center;background-size:100% 540%;background-repeat:no-repeat;background-blend-mode:multiply;scrollbar-width:thin}
+		.primary-nav a{display:flex;flex:1 1 0;position:relative;z-index:1;min-width:max-content;align-items:center;justify-content:center;padding:0 22px;border-right:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:700}
+		.primary-nav a:hover,.primary-nav a[aria-current=page]{background:rgba(255,255,255,.16);color:#fff;text-decoration:none}
+		.content{display:grid;grid-template-columns:242px minmax(0,1fr);gap:38px;min-height:510px;padding:30px 28px 44px;background:#fff}
+		.report-sidebar{align-self:start;border-radius:5px;overflow:hidden;background:url("./color.png") center / cover no-repeat;color:#fff}
+		.report-sidebar h2{margin:0;padding:7px 18px 8px;font-size:20px;font-weight:400}
+		.report-sidebar a{display:block;margin:0 6px 14px;padding:25px 14px;border-radius:5px;color:#d7192d;background:#fff;font-size:13px}
+		.report-sidebar a:hover{color:#d7192d;text-decoration:none}
+		.report-sidebar-wrap{align-self:start}
+		.report-building{display:block;width:100%;height:auto;margin-top:12px}
+		.report-main{min-width:0}
+		.page-heading{margin:0 auto 22px;max-width:780px;text-align:center}.page-heading h1{margin:0;color:var(--dark);font-size:clamp(24px,3vw,34px);letter-spacing:2px}.page-heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
+		.report-main .page-heading{margin:0 0 14px;text-align:left;border-bottom:1px solid #ddd}.report-main .page-heading h1{padding-bottom:8px;color:#bd1828;font-size:20px;letter-spacing:0}
+		.query-panel{width:100%;margin:0;padding:14px 28px 24px;border:1px solid #ddd;border-radius:0;background:#fff;box-shadow:none}
+		.report-intro{margin:0;color:#555;font-size:16px;line-height:1.8}.report-intro strong{color:#555}.report-intro a{color:#555;text-decoration:underline}
+		.fake-qr{display:grid;width:174px;height:174px;margin:20px auto 8px;padding:9px;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);gap:2px;background:#fff}
+		.fake-qr i{background:#111}.fake-qr i:nth-child(3n+2),.fake-qr i:nth-child(5n){background:#fff}.qr-caption{margin:0;text-align:center;color:#555;font-size:15px}
+		.query-method-two{margin:38px 0 0;color:#555;font-size:16px;line-height:1.8}
+		.query-method-two strong{color:#555}
+		.query-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.field{display:flex;flex-direction:column;gap:5px}.field label{color:var(--dark);font-weight:700}.field input{width:100%;min-height:40px;padding:8px 11px;border:1px solid #cbded6;border-radius:4px;color:var(--ink);background:#fff;font:inherit}
+		.query-action{grid-column:1/-1;display:flex;justify-content:center;margin-top:4px}.query-action button{min-width:150px;min-height:42px;padding:8px 24px;border:0;border-radius:4px;color:#fff;background:var(--green);font:inherit;font-weight:700;cursor:pointer}.query-action button:hover{background:var(--dark)}
+		.report-query-button{display:block;width:min(100%,200px);margin:22px auto 0;border-radius:20px;overflow:hidden;transition:filter .15s ease,transform .15s ease}
+		.report-query-button img{display:block;width:100%;height:auto}
+		.report-query-button:hover{filter:brightness(1.08);text-decoration:none}
+		.report-query-button:active{filter:brightness(.9);transform:translateY(2px) scale(.98)}
+		.query-note{margin:24px 0 0;padding:12px 14px;border-left:3px solid var(--gold);color:var(--muted);background:#eaf4f1}.query-result{display:none;margin-top:18px;padding:12px 14px;border:1px solid #f0d9a0;border-radius:4px;color:#866b31;background:#fff9e9}.query-result.is-visible{display:block}
+		.footer{padding:15px 20px 17px;border-top:3px solid #86bd61;background:linear-gradient(100deg,#078a9d,#157f72 68%,#63ac56);color:#e7f2ed;text-align:center;font-size:10px}.footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-bottom:6px}.footer-nav a{padding:0 8px;border-right:1px solid rgba(255,255,255,.45);color:#fff}.footer-nav a:last-child{border-right:0}.footer p{margin:3px 0}.footer-note{color:#d4e9dd}
+		.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+		@media(max-width:900px){.masthead a{width:100%}.title-image{object-fit:contain}.primary-nav{flex-wrap:wrap}.primary-nav a{min-height:46px;padding:0 12px}}
+		@media(max-width:720px){.content{grid-template-columns:1fr;gap:22px;padding:24px 16px 32px}.report-sidebar{width:100%}.report-sidebar a{margin-bottom:8px;padding:13px 14px}.report-main .page-heading h1{font-size:20px}.query-panel{padding:14px 16px 22px}}
+		@media(max-width:620px){.masthead,.title-image{height:100px}.primary-nav a{padding:0 7px;font-size:12px}.query-form{grid-template-columns:1fr}.query-action{grid-column:auto}}
+	</style>
+</head>
+<body>
+	<div class="watermark" aria-hidden="true">
+		<img class="watermark-item watermark-logo-one" src="logo.png" alt="">
+		<img class="watermark-item watermark-logo-two" src="logo.png" alt="">
+		<img class="watermark-item watermark-name-one" src="name.png" alt="">
+		<img class="watermark-item watermark-name-two" src="name.png" alt="">
+	</div>
+	<div class="page-shell">
+		<header>
+			<div class="utility-bar"><span>欢迎访问耒明县人民医院服务门户</span><a href="main.html#footer">联系我们</a></div>
+			<div class="masthead"><a href="main.html" aria-label="耒明县人民医院首页"><img class="title-image" src="title.png" alt="耒明县人民医院 值班服务热线"></a></div>
+			<nav class="primary-nav" aria-label="主导航">
+				<a href="main.html">网站首页</a><a href="main.html#home">医院概况</a><a href="main.html#announcement">公告栏</a><a href="main.html#experts">专家介绍</a><a href="main.html#announcement">就医指南</a><a href="main.html#quick-services" aria-current="page">便民服务</a><a href="main.html#footer">联系我们</a>
+			</nav>
+		</header>
+		<main class="content">
+			<div class="report-sidebar-wrap">
+				<aside class="report-sidebar" aria-label="报告查询栏目">
+					<h2>报告查询</h2>
+					<a href="#report-content">报告查询................&gt;&gt;&gt;</a>
+				</aside>
+				<img class="report-building" src="build.png" alt="">
+			</div>
+			<section class="report-main" id="report-content" aria-labelledby="report-title">
+				<div class="page-heading"><h1 id="report-title">报告查询</h1></div>
+				<div class="query-panel">
+					<p class="report-intro"><strong>查询方法</strong><br>扫描耒明县人民医院报告查询二维码，绑定就诊信息，进入菜单，<br>通过报告编号查询功能进行自助查询，获得编号后点击页面下方的“报告查询”按钮进行查询。</p>
+					<div class="fake-qr" aria-label="微信公众号二维码示意图">
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+					</div>
+					<p class="qr-caption">“耒明县人民医院”报告查询二维码</p>
+					<a class="report-query-button" href="report.html" aria-label="进入报告查询">
+						<img src="button.png" alt="报告查询">
+					</a>
+					
+				</div>
+			</section>
+		</main>
+		<footer class="footer">
+			<nav class="footer-nav" aria-label="页脚导航"><a href="main.html">返回首页</a><a href="main.html#announcement">公告栏</a><a href="main.html#experts">专家介绍</a><a href="main.html#quick-services">便民服务</a><a href="main.html#portal">网站导航</a></nav>
+			<p>门诊服务时间：08:00—17:00　服务信息以实际公示为准</p><p>页面为报告查询服务演示页面。</p>
+		</footer>
+	</div>
+</body>
+</html>

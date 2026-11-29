@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<meta name="theme-color" content="#17a8c8">
+	<meta name="format-detection" content="telephone=no">
+	<link rel="icon" type="image/png" href="./logo.png">
+	<title>选择健康卡 · 耒明县人民医院</title>
+	<style>
+		:root{--cyan:#16b4cf;--ink:#263238;--muted:#73868f;--page:#fff}
+		*{box-sizing:border-box}
+		html,body{min-height:100%;margin:0}
+		body{color:var(--ink);background:var(--page);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+		button,a{-webkit-tap-highlight-color:transparent}
+		button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+		.app{width:min(100%,520px);min-height:100vh;margin:0 auto;background:#fff}
+		.app-header{position:relative;overflow:hidden;padding:30px 22px 28px;color:#fff;background:linear-gradient(135deg,#0aa8cf,#27c6bd 58%,#73dc43)}
+		.app-header::after{position:absolute;right:-38px;bottom:-58px;width:190px;height:130px;border:25px solid rgba(255,255,255,.16);border-radius:50%;content:""}
+		.brand{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+		.brand img{width:62px;height:62px;object-fit:contain}
+		.brand strong{display:block;font-size:18px;letter-spacing:1px}.brand span{display:block;margin-top:2px;opacity:.82;font-size:12px}
+		.header-title{position:relative;z-index:1;margin:26px 0 0;font-size:25px;font-weight:700}.header-subtitle{position:relative;z-index:1;margin:3px 0 0;opacity:.88}
+		.content{padding:18px 12px 92px}.content h1{margin:0 0 18px;font-size:22px;letter-spacing:1px}
+		.health-card-image{display:block;width:100%;height:auto;padding:0;border:0;border-radius:10px;background:transparent;box-shadow:0 5px 15px rgba(153,182,48,.2);cursor:pointer}
+		.health-card-image img{display:block;width:100%;height:auto}
+		.auth-overlay{position:fixed;z-index:10;inset:0;display:none;background:rgba(0,0,0,.42)}
+		.auth-overlay.is-visible{display:block}
+		.auth-sheet{position:absolute;right:0;bottom:0;left:0;padding:22px 18px 28px;color:#111;background:#fff;text-align:center}
+		.auth-sheet.face-mode{top:50%;right:auto;bottom:auto;left:50%;width:min(calc(100% - 32px),240px);padding:0;overflow:hidden;border-radius:16px;background:transparent;transform:translate(-50%,-50%);clip-path:inset(0 round 16px)}
+		.auth-sheet.face-mode img{border-radius:16px}
+		.auth-sheet p{margin:0;font-size:17px}
+		.auth-sheet button{width:100%;min-height:44px;margin-top:18px;border:0;border-top:1px solid #ddd;color:#111;background:#fff;font:inherit;cursor:pointer}
+		#authConfirm{border:0;color:#111;background:#f5f5f5;font-weight:600}
+		.auth-loading,.face-panel{display:none}
+		.auth-loading.is-visible,.face-panel.is-visible{display:block}
+		.auth-loading{padding:8px 0;color:#555}
+		.face-panel img{display:block;width:min(100%,520px);height:auto;margin:0 auto}
+		.face-image-button{display:block;width:100%;padding:0;border:0;border-radius:16px;background:transparent;cursor:pointer;overflow:hidden}
+		.confirm-image{position:relative}
+		.confirm-image img{display:block;width:100%;height:auto}
+		.confirm-option{position:absolute;left:0;width:100%;height:15%;z-index:1}
+		.confirm-option:nth-of-type(1){top:52%}
+		.confirm-option:nth-of-type(2){top:68%}
+		.confirm-option:nth-of-type(3){top:84%}
+		@keyframes confirm-appear{from{opacity:0;transform:scale(.86) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+		#confirmPanel.is-visible{animation:confirm-appear .3s cubic-bezier(.22,.8,.32,1) both}
+		.health-card{position:relative;min-height:154px;padding:14px 15px;border-radius:10px;background:linear-gradient(115deg,#e9f4a2,#f0ffa8 68%,#e2f58b);box-shadow:0 5px 15px rgba(153,182,48,.2)}
+		.card-type{display:flex;align-items:center;gap:8px;color:#687b70;font-size:16px}.card-type-mark{display:grid;width:25px;height:25px;place-items:center;border-radius:50%;color:#fff;background:#ef3d3d;font-weight:700}
+		.card-name{margin:12px 0 4px;font-size:23px}.card-badge{display:inline-block;margin-left:8px;padding:2px 7px;color:#687b70;background:rgba(255,255,255,.65);font-size:12px}
+		.card-number{margin:4px 0;color:#53636b;font-size:20px;letter-spacing:1px}
+		.select-card{position:absolute;right:15px;top:76px;display:grid;min-width:112px;min-height:45px;place-items:center;border:0;border-radius:7px;color:#fff;background:#1688f0;font-size:19px;cursor:pointer;text-decoration:none}
+		.manage-card{display:block;margin:20px auto 0;border:0;color:#657d90;background:transparent;font-size:16px;cursor:pointer}
+		.add-card{position:fixed;right:max(12px,calc((100vw - 366px) / 2));bottom:16px;left:max(12px,calc((100vw - 366px) / 2));display:flex;min-height:52px;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;color:#087be5;background:#e8f5ff;font-size:19px;font-weight:600;letter-spacing:2px;cursor:pointer}
+		.add-card img{display:block;width:29px;height:29px;object-fit:contain}
+		.bottom-space{height:70px}
+		@media(max-width:380px){.content h1{font-size:24px}.health-card{padding:15px}.card-name{font-size:23px}.card-number{font-size:20px}.select-card{right:14px;min-width:112px;font-size:19px}}
+	</style>
+</head>
+<body>
+	<div class="app">
+		<header class="app-header">
+			<div class="brand">
+				<img src="./logo.png" alt="">
+				<div><strong>耒明县人民医院</strong><span>便民服务 · 移动端</span></div>
+			</div>
+			<h1 class="header-title">健康卡服务</h1>
+			<p class="header-subtitle">选择授权的健康卡</p>
+		</header>
+
+		<main class="content">
+			<h1>请选择授权的健康卡</h1>
+			<button class="health-card-image" id="healthCardLink" type="button" aria-label="选择健康卡">
+				<img src="./ill.png" alt="电子健康卡，点击选择此卡">
+			</button>
+			<button class="manage-card" type="button">管理健康卡</button>
+		</main>
+
+		<button class="add-card" type="button"><img src="./plus.png" alt="">添加健康卡</button>
+	</div>
+	<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+		<div class="auth-sheet">
+		<div id="authPrompt">
+			<p id="authTitle">健康卡授权</p>
+			<button id="authConfirm" type="button">点击授权健康卡</button>
+			<button id="authClose" type="button">取消</button>
+		</div>
+		<div class="auth-loading" id="authLoading">正在加载，请稍候...		</div>
+		<div class="face-panel" id="facePanel">
+			<button class="face-image-button" id="startFace" type="button"><img src="./face.png" alt="开始人脸识别"></button>
+		</div>
+		<div class="face-panel" id="confirmPanel">
+			<div class="confirm-image">
+				<img src="./confirm.png" alt="权限请求">
+				<a class="confirm-option" href="./face.html" aria-label="仅使用时允许"></a>
+				<a class="confirm-option" href="./face.html" aria-label="仅本次允许"></a>
+				<a class="confirm-option" href="#" id="confirmClose" aria-label="禁止"></a>
+			</div>
+		</div>
+	</div>
+	</div>
+	<script>
+	const healthCardLink = document.getElementById("healthCardLink");
+	const authOverlay = document.getElementById("authOverlay");
+	const authSheet = document.querySelector(".auth-sheet");
+	const authPrompt = document.getElementById("authPrompt");
+	const authConfirm = document.getElementById("authConfirm");
+	const authLoading = document.getElementById("authLoading");
+	const facePanel = document.getElementById("facePanel");
+	const startFace = document.getElementById("startFace");
+	const confirmPanel = document.getElementById("confirmPanel");
+	const confirmClose = document.getElementById("confirmClose");
+	const authClose = document.getElementById("authClose");
+
+	healthCardLink.addEventListener("click", (event) => {
+		event.preventDefault();
+		authPrompt.style.display = "";
+		authLoading.classList.remove("is-visible");
+		facePanel.classList.remove("is-visible");
+		confirmPanel.classList.remove("is-visible");
+		authSheet.classList.remove("face-mode");
+		authOverlay.classList.add("is-visible");
+	});
+	authConfirm.addEventListener("click", () => {
+		authPrompt.style.display = "none";
+		authLoading.classList.add("is-visible");
+		window.setTimeout(() => {
+			authLoading.classList.remove("is-visible");
+			facePanel.classList.add("is-visible");
+			authSheet.classList.add("face-mode");
+		}, 1200);
+	});
+	startFace.addEventListener("click", () => {
+		facePanel.classList.remove("is-visible");
+		confirmPanel.classList.add("is-visible");
+		authSheet.classList.add("face-mode");
+	});
+	confirmClose.addEventListener("click", (event) => {
+		event.preventDefault();
+		authClose.click();
+	});
+	authClose.addEventListener("click", () => {
+		authOverlay.classList.remove("is-visible");
+		authPrompt.style.display = "";
+		authLoading.classList.remove("is-visible");
+		facePanel.classList.remove("is-visible");
+		confirmPanel.classList.remove("is-visible");
+		authSheet.classList.remove("face-mode");
+	});
+	authOverlay.addEventListener("click", (event) => {
+		if (event.target === authOverlay) authClose.click();
+	});
+	</script>
+</body>
+</html>

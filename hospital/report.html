@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>病历报告下载系统</title>
+	<style>
+		:root{--blue:#20a3ed;--line:#d7dee8;--ink:#1d2d3d}
+		*{box-sizing:border-box}
+		html,body{min-height:100%;margin:0}
+		body{display:grid;min-height:100vh;place-items:center;padding:18px;background:#16b8ea url("back2.png") center/cover no-repeat;color:var(--ink);font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+		.report-card{width:min(100%,540px);background:#fff}
+		.report-card h1{height:102px;display:grid;margin:0;place-items:center;border-bottom:1px solid #edf0f4;font-size:22px;font-weight:400}
+		.report-form{padding:31px 33px 47px}
+		.field{display:flex;height:50px;margin-bottom:28px;border:1px solid var(--line)}
+		.field-icon{width:52px;flex:none;border-right:1px solid var(--line);background:#f6f8fa}
+		.field input{width:100%;min-width:0;padding:0 18px;border:0;outline:0;color:var(--ink);font:16px inherit}
+		.field input::placeholder{color:#bdc8d5}
+		.report-help{display:block;margin:-12px 0 22px;color:#7b8b99;text-align:right;font-size:12px}
+		.report-help:hover{color:var(--blue);text-decoration:underline}
+		.login-button{display:block;width:100%;height:50px;border:0;color:#fff;background:var(--blue);font:700 16px inherit;cursor:pointer;transition:filter .15s ease,transform .15s ease}
+		.login-button:hover{filter:brightness(1.08)}
+		.login-button:active{filter:brightness(.92);transform:translateY(1px)}
+		.login-button:focus-visible{outline:2px solid #145d56;outline-offset:3px}
+		.form-message{min-height:22px;margin:12px 0 -20px;color:#b44b42;text-align:center;font-size:13px}
+		@media(max-width:480px){body{padding:12px}.report-card h1{height:82px;font-size:20px}.report-form{padding:24px 18px 32px}}
+	</style>
+</head>
+<body>
+	<main class="report-card">
+		<h1>病历报告下载系统</h1>
+		<form class="report-form" id="reportLogin">
+			<label class="field">
+				<span class="field-icon" aria-hidden="true"></span>
+				<input type="text" name="reportNumber" placeholder="请输入报告编号" autocomplete="off" required>
+			</label>
+			<a class="report-help" href="ill.html">查看病历报告编号获取方式</a>
+			<button class="login-button" type="submit">登录</button>
+			<p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+		</form>
+	</main>
+	<script>
+		const reportLogin = document.getElementById('reportLogin');
+		const formMessage = document.getElementById('formMessage');
+
+		reportLogin.addEventListener('submit', (event) => {
+			event.preventDefault();
+			formMessage.textContent = '报告编号查询中，请稍后重试。';
+		});
+	</script>
+</body>
+</html>
